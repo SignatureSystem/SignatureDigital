@@ -33,6 +33,7 @@
   }
   .summary strong{display:block; margin-bottom:4px}
   .summary ul{margin:6px 0 0; padding-left:20px}
+  h3{font-size:17px; margin:18px 0 6px}
   h2{font-size:21px; margin:32px 0 8px; padding-top:8px; border-top:1px solid var(--line)}
   h2:first-of-type{border-top:0}
   ul{padding-left:22px}
@@ -50,13 +51,7 @@
 <header>
   <div class="snow" aria-hidden="true">❄️</div>
   <h1>Privacy Policy</h1>
-  <p>Frosty Fling &middot; Effective 15 November 2026</p>
-</header>
-
-<main><header>
-  <div class="snow" aria-hidden="true">❄️</div>
-  <h1>Privacy Policy</h1>
-  <p>Frosty Fling &middot; Effective 17 November 2026 &middot; App version 1.77</p>
+  <p>Frosty Fling &middot; Effective 5 December 2026 &middot; App version 1.80</p>
 </header>
 
 <main>
@@ -65,7 +60,7 @@
     <ul>
       <li>You don't need an account to play. We never ask for your email or phone number. The game asks for a player name, which you can make up.</li>
       <li>Your progress is saved on your device, and a copy is saved to Google Play Games if you're signed in.</li>
-      <li>If you use the online Leaderboard or World Boss, your player name, scores and a scrambled device ID are sent to our game server, and your name and scores are shown to other players.</li>
+      <li>When the game is open it contacts our game servers automatically. Your player name, an ID, a scrambled device ID, coins and progress are sent, and your name and results can be seen by other players.</li>
       <li>The game shows ads from Google AdMob, which uses your advertising ID and some device information. Where the law requires it, you're asked for consent first.</li>
       <li>Purchases are handled by Google Play. We never see your payment details.</li>
     </ul>
@@ -84,25 +79,36 @@
     <li>Game statistics, achievements, daily rewards and Monster Book progress</li>
     <li>Your settings, such as sound and reminders, and which tutorials you've already seen</li>
   </ul>
-  <p>If you uninstall the game or clear its data, this is deleted from your device. Some of it is also sent to our game server if you use the online features described below.</p>
+  <p>If you uninstall the game or clear its data, this is deleted from your device. Some of it is also sent to our game servers, as described below.</p>
   <p>If you have Android backup turned on, your phone may include the game's saved data in your personal device backup to your Google account. Google handles that backup, and you can turn it off in your phone's settings.</p>
 
   <h2>Your player name</h2>
-  <p>The first time you open the game, it asks for a name (up to 12 letters). It's used in the game, for example when monsters tease you, and on the online leaderboards. You don't have to use your real name, and you can change it at any time in Settings. Please don't use your full name or anything that identifies you.</p>
+  <p>The first time you open the game, it asks for a name (3 to 12 letters and numbers). Our server checks it, and each name can be used by only one player. It's used in the game, for example when monsters tease you, and in the online features. You don't have to use your real name, and you can change it at any time in Settings. Please don't use your full name or anything that identifies you.</p>
 
-  <h2>Leaderboard and World Boss (online features)</h2>
-  <p>The game has an online <strong>Leaderboard</strong> (Total Coins and Total Stars) and a <strong>World Boss</strong> that all players fight together. These run on our own game server. To make them work, the game sends the server:</p>
+  <h2>Online features and our servers</h2>
+  <p>The game has an online <strong>Leaderboard</strong> (Total Coins and Total Stars), a <strong>World Boss</strong> that all players fight together, <strong>Clans</strong> and <strong>PvP duels</strong>. These run on our own game servers.</p>
+  <p><strong>The game contacts these servers automatically when it's open, even if you don't open any online feature.</strong> This is used to check for bans, keep your scores up to date and show what's happening online.</p>
+  <h3>What is sent</h3>
   <ul>
     <li>Your player name</li>
-    <li>A random player ID and a secret code that the game creates for you, so the server knows which scores are yours</li>
-    <li>Your scores: total coins, coins spent, total stars, and World Boss damage, snowballs, power-ups used and rewards</li>
-    <li>The number of coins on your device</li>
+    <li>A random player ID and a secret code that the game creates for you, so the server knows which information is yours</li>
     <li>A device ID: Android's ID for this app on your phone, scrambled (hashed) by the game before it's sent</li>
-    <li>Your IP address, which any internet connection reveals. The server uses it only to deliver the connection and doesn't use it to find your location.</li>
+    <li>The number of coins on your device, your total coins and stars, coins spent and the number of levels you've completed</li>
+    <li><strong>World Boss:</strong> your shots, damage, snowballs, power-ups used, purchases made with coins, and rewards</li>
+    <li><strong>Clans:</strong> the clan name and badge you choose, your clan and role, when you joined, your weekly clan progress, chest rewards, and removals from a clan</li>
+    <li><strong>PvP duels:</strong> your coin entry, opponent, what happens in the match, emotes, result, and coins returned or won</li>
+    <li>Your IP address, which any internet connection reveals. We use it to deliver the connection and to limit abuse, not to find your location. Our hosting providers may record it in ordinary server logs.</li>
   </ul>
-  <p><strong>What other players see:</strong> your player name, your rank, your scores, your World Boss damage and reward, and messages like “Mia dealt 20 damage”.</p>
-  <p><strong>Why we use it:</strong> to run the leaderboards and World Boss, give out rewards, gift snowballs, and prevent cheating and abuse. The device ID lets us block a phone that breaks the rules, even if the game is reinstalled. If a player or device is banned, the game shows a message and the online features stop working for them.</p>
-  <p>The server is hosted by <a href="https://railway.com/legal/privacy" target="_blank" rel="noopener">Railway</a>, which stores the data for us and doesn't use it for its own purposes. We don't sell this information or use it for ads. We keep it while the online features are running, and you can ask us to delete it at any time (see “Your choices” below).</p>
+  <h3>What other players can see</h3>
+  <ul>
+    <li>Your player name, rank and scores, your World Boss damage and reward, and messages like &ldquo;Mia dealt 20 damage&rdquo;</li>
+    <li>Clan names, badges, invite codes and member counts. Clan members can also see each other's names, roles and progress.</li>
+    <li>In a PvP duel, your opponent sees your name, your play and score, and the emotes you send. There is no text chat.</li>
+  </ul>
+  <h3>Fair play and moderation</h3>
+  <p>To prevent cheating and abuse, we keep signs of unfair play (for example shots that arrive impossibly fast), bans and their reasons, blocked names, private notes about accounts, gifts we send to players and a record of moderation actions. We can see which player accounts have used the same phone. A ban can apply to your player account or your phone and can stop you from using the game.</p>
+  <h3>Why, where and how long</h3>
+  <p>We use this information to run the online features, give out rewards and prevent cheating and abuse. The servers and databases are hosted by Railway on our behalf. We don't sell this information or use it for ads. Detailed World Boss shot records are deleted after about two days. Other information is kept while the online features are running, or until you ask us to delete it (see &ldquo;Your choices&rdquo; below).</p>
 
   <h2>Google Play Games and cloud saves</h2>
   <p>If Google Play Games is available on your device, the game signs you in to it automatically. This lets the game save a copy of your progress (the information listed above, including your player name) to your Google Play Games account, and restore it automatically on a new phone or after reinstalling.</p>
@@ -155,12 +161,12 @@
   <p>Google's use of your information is covered by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and the <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play Terms of Service</a>.</p>
 
   <h2>Game updates</h2>
-  <p>When you open the game, it asks Google Play whether a newer version is available so it can offer to update. Google Play handles this check. It doesn't send us any personal information.</p>
+  <p>When you open the game, it asks Google Play whether a newer app version is available. It also asks our server where game updates are kept and downloads new game files from our update address, which is hosted by Cloudflare. As with any internet connection, these services receive your IP address. Cloudflare explains its practices in its <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">privacy policy</a>.</p>
 
   <h2>What we don't do</h2>
   <ul>
     <li>We don't ask for your email address or phone number in the game.</li>
-    <li>We don't use analytics, crash reporting or tracking tools. The only outside services are Google, the ad networks above, and the host of our game server.</li>
+    <li>We don't use analytics, crash reporting or tracking tools. The only outside services are Google, the ad networks above, and the companies that host our game servers (Railway) and updates (Cloudflare).</li>
     <li>We don't access your precise (GPS) location, contacts, photos, camera or microphone.</li>
     <li>We don't sell personal information for money. Information is shared with ad partners only as described in the Ads section.</li>
   </ul>
@@ -177,7 +183,7 @@
   <h2>Your choices and deleting your data</h2>
   <ul>
     <li><strong>Player name:</strong> change it at any time in the game's Settings. The new name replaces the old one on the leaderboards.</li>
-    <li><strong>Online features:</strong> you don't have to open the Leaderboard or World Boss. To delete your leaderboard and World Boss data from our server, email us your player name.</li>
+    <li><strong>Online data:</strong> to delete your data from our game servers, including Leaderboard, World Boss, clan and PvP records, email us your player name. We may ask a question to confirm the account is yours. We may keep a record of a ban so it can't be avoided by asking for deletion.</li>
     <li><strong>Game data on this device:</strong> uninstall the game, or go to Settings &rarr; Apps &rarr; Frosty Fling &rarr; Storage &rarr; Clear data.</li>
     <li><strong>Cloud save:</strong> remove the game's data from your account in the Google Play Games settings.</li>
     <li><strong>Reminders:</strong> turn them off in the game's Settings or your phone's notification settings.</li>
