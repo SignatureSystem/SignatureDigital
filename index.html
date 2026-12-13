@@ -24,7 +24,7 @@
   } catch (e) {}
   function fingerprint(doc) {
     var parts = [];
-    doc.querySelectorAll("body a[href]").forEach(function (a) { parts.push(a.getAttribute("href").trim().replace(/([?&])cb=\d+&?/, "$1").replace(/[?&]$/, "")); });
+    doc.querySelectorAll("body a[href]").forEach(function (a) { parts.push((a.getAttribute("data-fallback") || a.getAttribute("href")).trim().replace(/([?&])cb=\d+&?/, "$1").replace(/[?&]$/, "")); });
     doc.querySelectorAll("body h2, body .time, body .lede").forEach(function (el) {
       var c = el.cloneNode(true);
       c.querySelectorAll(".dl-tag").forEach(function (t) { t.remove(); });
@@ -173,10 +173,58 @@ footer { display: flex; justify-content: center; margin-top: 28px; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 420px) { .t { font-size: 17px; } .row { padding: 13px 16px; gap: 14px; } .tab { font-size: 13px; } }
+/* ===== 11. DOWNLOAD-FIRST LAYOUT ===== */
+.wrap { display: flex; flex-direction: column; padding-top: 16px; }
+.wrap > * { width: 100%; max-width: 528px; margin-left: auto; margin-right: auto; }
+.brand-card { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; text-align: left; align-items: center; padding: 0 0 16px; }
+.mark { width: 52px; height: 52px; grid-row: span 2; }
+.brand-card h1 { margin: 0; font-size: 20px; align-self: end; }
+.brand-card p { grid-column: 2; font-size: 13px; align-self: start; }
+.pill { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 10px 16px; font-size: 14px; background: #14954a; color: #fff; border-radius: 999px; }
+.wrap > .tabs { order: 1; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); padding: 8px 0; margin-bottom: 8px; }
+#feed { order: 2; } #empty { order: 3; }
+.wrap > [aria-label="Contact"] { order: 4; }
+footer { order: 5; }
+.feed-group { display: grid; gap: 16px; align-items: start; margin-bottom: 16px; }
+.feed-group:empty { display: none; }
+.feed-group .post { margin: 0; display: flex; flex-direction: column; }
+.post-head { order: -3; }
+/* every download is a button; the one for this device is big, blue and first */
+.dl { margin: 0 14px 8px; border: 1px solid var(--line); border-radius: 18px; background: var(--field); padding: 10px 14px; gap: 12px; }
+.dl:last-of-type { margin-bottom: 14px; }
+.dl .tile { width: 38px; height: 38px; border-radius: 11px; }
+.dl .t { font-size: 16px; }
+.dl:hover { border-color: var(--blue); }
+.dl .chev { stroke: var(--blue); width: 22px; height: 22px; }
+.dl .chev path { d: path("M12 4v11M7 11l5 5 5-5M5 20h14"); }
+.dl.primary { order: -2; background: var(--blue); border-color: var(--blue); color: #fff; padding: 18px 16px; margin-bottom: 14px; }
+.dl.primary:hover { filter: brightness(1.08); }
+.dl.primary .t { font-size: 19px; font-weight: 800; }
+.dl.primary .s { color: #fff; }
+.dl.primary .tile { background: rgba(255,255,255,.22); }
+.dl.primary .chev { stroke: #fff; width: 28px; height: 28px; }
+.dl:not(.primary) .dl-tag { display: none; }
+.dl.primary .dl-tag { background: #fff; color: #0a3d91; }
+/* channel reminder: a small bar at the bottom that does not block the page */
+.overlay { inset: auto 0 0 0; place-items: end center; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; padding: 12px 12px max(12px, env(safe-area-inset-bottom, 0px)); }
+.modal { pointer-events: auto; max-width: 528px; display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 52px 12px 12px; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+.modal-icon { width: 40px; height: 40px; margin: 0; flex: none; border-radius: 12px; }
+.modal-icon svg { width: 24px; height: 24px; }
+.modal h2 { flex: 1; margin: 0; font-size: 14px; line-height: 1.3; }
+.modal p { display: none; }
+.modal .cta { width: auto; flex: none; padding: 10px 14px; font-size: 14px; }
+.modal-close { top: 50%; right: 10px; transform: translateY(-50%); }
+body.bar-open { padding-bottom: 90px; }
+@media (min-width: 960px) {
+  .wrap { max-width: 1120px; }
+  #feed { max-width: none; }
+  .feed-group { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 420px) { .modal h2 { font-size: 13px; } .pill { padding: 9px 12px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
-<body class="modal-open">
+<body class="bar-open">
 <div class="wrap">
 
   <!-- SECTION 1. HEADER -->
@@ -220,22 +268,22 @@ footer { display: flex; justify-content: center; margin-top: 28px; }
           <h2>Veo 3 Ultra - Nov 11 update</h2>
           <p class="lede">Pick the version for your device.</p>
         </div>
-        <a class="row dl" data-platform="android" href="https://files.signaturedigital.asia/veo3ultra.apk">
+        <a class="row dl" data-platform="android" data-flow="android" href="https://files.signaturedigital.asia/veo3ultra.apk">
           <span class="tile"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 18h2"/></svg></span>
           <span class="t">Android<span class="s">Download for Android · v1.0</span></span>
           <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </a>
-        <a class="row dl" data-platform="windows" href="https://files.signaturedigital.asia/veo715.exe">
+        <a class="row dl" data-platform="windows" data-flow="windows" href="https://files.signaturedigital.asia/veo715.exe">
           <span class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
           <span class="t">Windows<span class="s">Veo 3 Ultra Installer · Software</span></span>
           <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </a>
-        <a class="row dl" data-platform="chrome" href="https://files.signaturedigital.asia/veo712.zip" aria-label="Download the Veo 3 Ultra main Chrome extension">
+        <a class="row dl" data-platform="chrome" data-flow="extension" href="https://files.signaturedigital.asia/veo712.zip" aria-label="Download the Veo 3 Ultra main Chrome extension">
           <span class="tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></span>
           <span class="t">Chrome · Main extension<span class="s">Download</span></span>
           <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </a>
-        <a class="row dl" data-platform="chrome" href="https://files.signaturedigital.asia/helper.zip" aria-label="Download the Veo 3 Ultra helper">
+        <a class="row dl" data-platform="chrome" data-flow="helper" href="https://files.signaturedigital.asia/helper.zip" aria-label="Download the Veo 3 Ultra helper">
           <span class="tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></span>
           <span class="t">Chrome · Helper<span class="s">Download</span></span>
           <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
@@ -254,7 +302,7 @@ footer { display: flex; justify-content: center; margin-top: 28px; }
           <span class="t">Android<span class="s">Download for Android · v1.1</span></span>
           <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </a>
-        <a class="row dl" data-platform="windows" href="files.signaturedigital.asia/ChatGPT.zip">
+        <a class="row dl" data-platform="windows" href="https://files.signaturedigital.asia/ChatGPT.zip">
           <span class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
           <span class="t">Windows<span class="s">Download for Windows · v1.3</span></span>
           <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
@@ -265,12 +313,6 @@ footer { display: flex; justify-content: center; margin-top: 28px; }
           <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </a>
       </article>
-
-      <!-- END OF 3A. Older Home posts stay above this line. -->
-    </div>
-
-    <!-- 3B. BUY SOFTWARES (Home + Buy Softwares tabs) -->
-    <div class="feed-group" data-group="software">
 
       <!-- POST: Muse AI -->
       <article class="card post">
@@ -289,6 +331,12 @@ footer { display: flex; justify-content: center; margin-top: 28px; }
           <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </a>
       </article>
+
+      <!-- END OF 3A. Older Home posts stay above this line. -->
+    </div>
+
+    <!-- 3B. BUY SOFTWARES (Home + Buy Softwares tabs) -->
+    <div class="feed-group" data-group="software">
 
       <!-- POST: CapCut Pro -->
       <article class="card post">
@@ -350,7 +398,7 @@ footer { display: flex; justify-content: center; margin-top: 28px; }
 
 <!-- SECTION 5. POPUP (shows on every page load) -->
 <div class="overlay" id="overlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" role="region" aria-labelledby="modalTitle">
     <button class="modal-close" id="modalClose" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
     <div class="modal-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -466,15 +514,39 @@ footer { display: flex; justify-content: center; margin-top: 28px; }
     });
   })();
 
+  // Ultra download links come from the flow server; the links in the HTML are the backup
+  fetch("https://flow-80.up.railway.app/downloads", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (links) {
+      document.querySelectorAll("a[data-flow]").forEach(function (a) {
+        var url = links[a.getAttribute("data-flow")];
+        if (typeof url !== "string" || !/^https:\/\/[^\s]+$/.test(url)) return;
+        a.setAttribute("data-fallback", a.getAttribute("href"));
+        a.setAttribute("href", url);
+      });
+    })
+    .catch(function () {});
+
+  // One big button per post: the download made for this device
+  (function () {
+    var ua = navigator.userAgent || "";
+    var order = /Android/i.test(ua) ? ["android"] : /iPhone|iPad|iPod/i.test(ua) ? [] : /Windows/i.test(ua) ? ["windows", "chrome"] : ["chrome"];
+    document.querySelectorAll("#feed .post").forEach(function (post) {
+      for (var i = 0; i < order.length; i++) {
+        var btn = post.querySelector('.dl.match[data-platform="' + order[i] + '"]');
+        if (btn) { btn.classList.add("primary"); return; }
+      }
+    });
+  })();
+
   // Popup
   var overlay = document.getElementById("overlay"), followBtn = document.getElementById("followBtn");
-  function closeModal() { overlay.hidden = true; document.body.classList.remove("modal-open"); }
+  function closeModal() { overlay.hidden = true; document.body.classList.remove("bar-open"); }
   if (overlay) {
     document.getElementById("modalClose").addEventListener("click", closeModal);
     overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
     followBtn.addEventListener("click", function () { if (followBtn.getAttribute("href") !== "#") setTimeout(closeModal, 200); });
-    followBtn.focus();
   }
 })();
 
